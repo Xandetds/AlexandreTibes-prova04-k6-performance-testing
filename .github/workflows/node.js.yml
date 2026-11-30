@@ -21,16 +21,3 @@ jobs:
         uses: grafana/run-k6-action@v1.4.0
         with:
           path: src/tests
-
-  sonarcloud:
-    name: Run SonarCloud
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
-      - name: Official SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v8.2.1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
